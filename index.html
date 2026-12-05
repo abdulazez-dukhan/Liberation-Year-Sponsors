@@ -96,7 +96,8 @@ fieldset{border:0;padding:0;margin:0 0 18px}
 .go{width:100%;min-height:54px;border:0;border-radius:12px;background:var(--green);color:#fff;font-size:18px;font-weight:700;cursor:pointer;margin-top:8px}
 .go:disabled{opacity:.6;cursor:wait}
 .err{color:var(--red);font-size:14px;min-height:1.4em;margin:8px 0 0}
-.hp{position:absolute;left:-9999px}
+.hp{position:absolute;inset-inline-start:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+html,body{overflow-x:hidden}
 #thanks{text-align:center}
 #thanks .num{font-family:"Readex Pro",sans-serif;font-size:clamp(40px,7vw,56px);font-weight:700;color:var(--green);line-height:1.1;margin:6px 0 10px}
 #thanks .badge{background:var(--soft);border-color:var(--line);color:var(--ink);margin:0 0 16px}
