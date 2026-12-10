@@ -208,7 +208,6 @@ function setLang(l) {
   $('b-ar').setAttribute('aria-pressed', l === 'ar');
   document.querySelectorAll('[data-t]').forEach(el => { const v = T[l][el.dataset.t]; if (v) el.textContent = v; });
   if (lastNum !== null) fillShare();
-     setCount(Number($('count').textContent) || 0);
   try { localStorage.setItem('lys-lang', l); } catch (e) {}
 }
 $('b-en').addEventListener('click', () => setLang('en'));
@@ -220,13 +219,8 @@ setLang(start);
 if (CONFIG.contact) $('contact').textContent = CONFIG.contact;
 
 function setCount(n) {
-  const goal = n >= 100 ? 150 : 100;
   $('count').textContent = String(n);
-  $('fillbar').style.width = Math.min(100, n / goal * 100) + '%';
-  const g = document.querySelector('[data-t="goal"]');
-  if (g) g.textContent = lang === 'ar'
-    ? (n >= 100 ? 'وصلنا إلى ١٠٠! الهدف التالي: ١٥٠' : 'الهدف: ١٠٠')
-    : (n >= 100 ? '100 reached! Next goal: 150' : 'Goal: 100');
+  $('fillbar').style.width = Math.min(100, n / CONFIG.goal * 100) + '%';
 }
 setCount(0);
 if (CONFIG.endpoint) {
